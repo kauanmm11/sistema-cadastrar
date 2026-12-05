@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+
+{% block conteudo %}
+
+    <button><a href="{{url_for('home')}}">Voltar pro inicio</a></button>
+
+    <h1>Sistema de Cadastrar</h1>
+
+    <form action="{{url_for('form_cadastrar')}}" method="POST">
+        <legend>Cadastrar Produtos</legend>
+        {{form_cadastro_produto.csrf_token}}
+        <fieldset>
+                <div>
+                    {{form_cadastro_produto.nome_produto.label}}
+                    {% if form_cadastro_produto.nome_produto.errors %}
+                        {{form_cadastro_produto.nome_produto}}
+                        {% for erro in form_cadastro_produto.nome_produto.errors %}
+                            {{erro}}
+                        {% endfor %}
+                    {% else %}
+                        {{form_cadastro_produto.nome_produto}}
+                    {% endif %}
+                </div>
+                <div>
+                    {{form_cadastro_produto.categoria.label}}
+                    {% if form_cadastro_produto.categoria.errors %}
+                        {{form_cadastro_produto.categoria}}
+                        {% for erro in form_cadastro_produto.categoria.errors %}
+                            {{erro}}
+                        {% endfor %}
+                    {% else %}
+                        {{form_cadastro_produto.categoria}}
+                    {% endif %}
+                </div>
+                <div>
+                    {{form_cadastro_produto.preco.label}}
+                    {% if form_cadastro_produto.preco.errors %}
+                        {{form_cadastro_produto.preco}}
+                        {% for erro in form_cadastro_produto.preco.errors %}
+                            {{erro}}
+                        {% endfor %}
+                    {% else %}
+                        {{form_cadastro_produto.preco}}
+                    {% endif %}
+                </div>
+                <div>
+                    {{form_cadastro_produto.qtd_produto.label}}
+                    {% if form_cadastro_produto.qtd_produto.errors %}
+                        {{form_cadastro_produto.qtd_produto}}
+                        {% for erro in form_cadastro_produto.qtd_produto.errors %}
+                            {{erro}}
+                        {% endfor %}
+                    {% else %}
+                        {{form_cadastro_produto.qtd_produto}}
+                    {% endif %}
+                </div>
+        </fieldset>
+        {{form_cadastro_produto.botao_submit_produto}}
+    </form>
+
+        <form action="{{url_for('form_cadastrar')}}" method="POST">
+        <legend>Cadastrar Clientes</legend>
+        {{form_cadastro_cliente.csrf_token}}
+        <fieldset>
+                <div>
+                    {{form_cadastro_cliente.nome_cliente.label}}
+                    {% if form_cadastro_cliente.nome_cliente.errors %}
+                        {{form_cadastro_cliente.nome_cliente}}
+                        {% for erro in form_cadastro_cliente.nome_cliente.errors %}
+                            {{erro}}
+                        {% endfor %}
+                    {% else %}
+                        {{form_cadastro_cliente.nome_cliente}}
+                    {% endif %}
+                </div>
+                <div>
+                    {{form_cadastro_cliente.email.label}}
+                    {% if form_cadastro_cliente.email.errors %}
+                        {{form_cadastro_cliente.email}}
+                        {% for erro in form_cadastro_cliente.email.errors %}
+                            {{erro}}
+                        {% endfor %}
+                    {% else %}
+                        {{form_cadastro_cliente.email}}
+                    {% endif %}
+                </div>
+                <div>
+                    {{form_cadastro_cliente.cidade.label}}
+                    {% if form_cadastro_cliente.cidade.errors %}
+                        {{form_cadastro_cliente.cidade}}
+                        {% for erro in form_cadastro_cliente.cidade.errors %}
+                            {{erro}}
+                        {% endfor %}
+                    {% else %}
+                        {{form_cadastro_cliente.cidade}}
+                    {% endif %}
+                </div>
+                <div>
+                    {{form_cadastro_cliente.estado.label}}
+                    {% if form_cadastro_cliente.estado.errors %}
+                        {{form_cadastro_cliente.estado}}
+                        {% for erro in form_cadastro_cliente.estado.errors %}
+                            {{erro}}
+                        {% endfor %}
+                    {% else %}
+                        {{form_cadastro_cliente.estado}}
+                    {% endif %}
+                </div>
+                <div>
+                    {{form_cadastro_cliente.cpf.label}}
+                    {% if form_cadastro_cliente.cpf.errors %}
+                        {{form_cadastro_cliente.cpf}}
+                        {% for erro in form_cadastro_cliente.cpf.errors %}
+                            {{erro}}
+                        {% endfor %}
+                    {% else %}
+                        {{form_cadastro_cliente.cpf}}
+                    {% endif %}
+                </div>
+        </fieldset>
+        {{form_cadastro_cliente.botao_submit_cliente}}
+    </form>
+
+    <button><a href="{{url_for('produtos')}}">Ver Produtos Cadastrados</a></button>
+    <br>
+    <button><a href="{{url_for('clientes')}}">Ver Clientes Cadastrados</a></button>
+
+{% block produtos %}{% endblock %}
+{% block clientes %}{% endblock %}
+{% endblock %}
+
+

@@ -1,0 +1,17 @@
+{% extends 'form.html' %}
+
+{% block clientes %}
+
+    <h1>Clientes Cadastrados</h1>
+
+    {% for cliente in clientes %}
+        <p>Cliente: {{cliente.nome_cliente}}</p>
+        <p>E-mail: {{cliente.email}}</p>
+        <p>Cidade: {{cliente.cidade}}</p>
+        <p>Estado: {{cliente.estado}}</p>
+        <p>CPF: {{cliente.cpf}}</p>
+    {% endfor %}
+
+{% endblock %}
+
+

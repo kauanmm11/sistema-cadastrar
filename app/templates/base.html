@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% block title %}<title>Sistema de Cadastro</title>{% endblock %}
+</head>
+<body>
+
+    {% with mensagens = get_flashed_messages() %}
+        {% for mensagem in mensagens %}
+            <p style="background-color: rgba(0, 255, 94, 0.368);">{{ mensagem }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    {% block conteudo %}
+    {% endblock %}
+
+</body>
+</html>

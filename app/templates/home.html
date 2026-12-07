@@ -1,113 +1,117 @@
 {% extends 'base.html' %}
 
 {% block conteudo %}
+    {% if current_user.is_authenticated: %}
+        <h1>Bem vindo {{ current_user.nome_funcionario }}</h1>
 
-    <h1>Bem vindo Kauan</h1>
-    <h2>Faça Login ou se Cadastre</h2>
+        <button><a href="{{url_for('form_cadastrar')}}">Fazer Cadastro</a></button>
 
-    <form action="{{url_for('home')}}" method="POST">
-        <legend>Login Funcionario</legend>
-        {{form_login_funcionario.csrf_token}}
-        <fieldset>
-                <div>
-                    {{form_login_funcionario.nome_funcionario.label}}
-                    {% if form_login_funcionario.nome_funcionario.errors %}
-                        {{form_login_funcionario.nome_funcionario}}
-                        {% for erro in form_login_funcionario.nome_funcionario.errors %}
-                            {{erro}}
-                        {% endfor %}
-                    {% else %}
-                        {{form_login_funcionario.nome_funcionario}}
-                    {% endif %}
-                </div>
-                <div>
-                    {{form_login_funcionario.email.label}}
-                    {% if form_login_funcionario.email.errors %}
-                        {{form_login_funcionario.email}}
-                        {% for erro in form_login_funcionario.email.errors %}
-                            {{erro}}
-                        {% endfor %}
-                    {% else %}
-                        {{form_login_funcionario.email}}
-                    {% endif %}
-                </div>
-                <div>
-                    {{form_login_funcionario.senha.label}}
-                    {% if form_login_funcionario.senha.errors %}
-                        {{form_login_funcionario.senha}}
-                        {% for erro in form_login_funcionario.senha.errors %}
-                            {{erro}}
-                        {% endfor %}
-                    {% else %}
-                        {{form_login_funcionario.senha}}
-                    {% endif %}
-                </div>
-        </fieldset>
+        <button><a href="{{url_for('sair')}}">Sair do Perfil Funcionario</a></button>
+
+    {% else: %}
+        <h2>Faça Login ou se Cadastre</h2>
+
+        <form action="{{url_for('home')}}" method="POST">
+            <legend>Login Funcionario</legend>
+            {{form_login_funcionario.csrf_token}}
+            <fieldset>
+                    <div>
+                        {{form_login_funcionario.nome_funcionario.label}}
+                        {% if form_login_funcionario.nome_funcionario.errors %}
+                            {{form_login_funcionario.nome_funcionario}}
+                            {% for erro in form_login_funcionario.nome_funcionario.errors %}
+                                {{erro}}
+                            {% endfor %}
+                        {% else %}
+                            {{form_login_funcionario.nome_funcionario}}
+                        {% endif %}
+                    </div>
+                    <div>
+                        {{form_login_funcionario.email.label}}
+                        {% if form_login_funcionario.email.errors %}
+                            {{form_login_funcionario.email}}
+                            {% for erro in form_login_funcionario.email.errors %}
+                                {{erro}}
+                            {% endfor %}
+                        {% else %}
+                            {{form_login_funcionario.email}}
+                        {% endif %}
+                    </div>
+                    <div>
+                        {{form_login_funcionario.senha.label}}
+                        {% if form_login_funcionario.senha.errors %}
+                            {{form_login_funcionario.senha}}
+                            {% for erro in form_login_funcionario.senha.errors %}
+                                {{erro}}
+                            {% endfor %}
+                        {% else %}
+                            {{form_login_funcionario.senha}}
+                        {% endif %}
+                    </div>
+            </fieldset>
+            <br>
+            {{form_login_funcionario.botao_submit_login_funcionario}}
+        </form>
         <br>
-        {{form_login_funcionario.botao_submit_login_funcionario}}
-    </form>
-    <br>
 
-    <form action="{{url_for('home')}}" method="POST">
-        <legend>Cadastrar Funcionario</legend>
-        {{form_cadastro_funcionario.csrf_token}}
-        <fieldset>
-                <div>
-                    {{form_cadastro_funcionario.nome_funcionario.label}}
-                    {% if form_cadastro_funcionario.nome_funcionario.errors %}
-                        {{form_cadastro_funcionario.nome_funcionario}}
-                        {% for erro in form_cadastro_funcionario.nome_funcionario.errors %}
-                            {{erro}}
-                        {% endfor %}
-                    {% else %}
-                        {{form_cadastro_funcionario.nome_funcionario}}
-                    {% endif %}
-                </div>
-                <div>
-                    {{form_cadastro_funcionario.email.label}}
-                    {% if form_cadastro_funcionario.email.errors %}
-                        {{form_cadastro_funcionario.email}}
-                        {% for erro in form_cadastro_funcionario.email.errors %}
-                            {{erro}}
-                        {% endfor %}
-                    {% else %}
-                        {{form_cadastro_funcionario.email}}
-                    {% endif %}
-                </div>
-                <div>
-                    {{form_cadastro_funcionario.senha.label}}
-                    {% if form_cadastro_funcionario.senha.errors %}
-                        {{form_cadastro_funcionario.senha}}
-                        {% for erro in form_cadastro_funcionario.senha.errors %}
-                            {{erro}}
-                        {% endfor %}
-                    {% else %}
-                        {{form_cadastro_funcionario.senha}}
-                    {% endif %}
-                </div>
-                <div>
-                    {{form_cadastro_funcionario.confirmar.label}}
-                    {% if form_cadastro_funcionario.confirmar.errors %}
-                        {{form_cadastro_funcionario.confirmar}}
-                        {% for erro in form_cadastro_funcionario.confirmar.errors %}
-                            {{erro}}
-                        {% endfor %}
-                    {% else %}
-                        {{form_cadastro_funcionario.confirmar}}
-                    {% endif %}
-                </div>
-        </fieldset>
-        <br>
-        {{form_cadastro_funcionario.botao_submit_cadastrar_funcionario}}
-    </form>
-
+        <form action="{{url_for('home')}}" method="POST">
+            <legend>Cadastrar Funcionario</legend>
+            {{form_cadastro_funcionario.csrf_token}}
+            <fieldset>
+                    <div>
+                        {{form_cadastro_funcionario.nome_funcionario.label}}
+                        {% if form_cadastro_funcionario.nome_funcionario.errors %}
+                            {{form_cadastro_funcionario.nome_funcionario}}
+                            {% for erro in form_cadastro_funcionario.nome_funcionario.errors %}
+                                {{erro}}
+                            {% endfor %}
+                        {% else %}
+                            {{form_cadastro_funcionario.nome_funcionario}}
+                        {% endif %}
+                    </div>
+                    <div>
+                        {{form_cadastro_funcionario.email.label}}
+                        {% if form_cadastro_funcionario.email.errors %}
+                            {{form_cadastro_funcionario.email}}
+                            {% for erro in form_cadastro_funcionario.email.errors %}
+                                {{erro}}
+                            {% endfor %}
+                        {% else %}
+                            {{form_cadastro_funcionario.email}}
+                        {% endif %}
+                    </div>
+                    <div>
+                        {{form_cadastro_funcionario.senha.label}}
+                        {% if form_cadastro_funcionario.senha.errors %}
+                            {{form_cadastro_funcionario.senha}}
+                            {% for erro in form_cadastro_funcionario.senha.errors %}
+                                {{erro}}
+                            {% endfor %}
+                        {% else %}
+                            {{form_cadastro_funcionario.senha}}
+                        {% endif %}
+                    </div>
+                    <div>
+                        {{form_cadastro_funcionario.confirmar.label}}
+                        {% if form_cadastro_funcionario.confirmar.errors %}
+                            {{form_cadastro_funcionario.confirmar}}
+                            {% for erro in form_cadastro_funcionario.confirmar.errors %}
+                                {{erro}}
+                            {% endfor %}
+                        {% else %}
+                            {{form_cadastro_funcionario.confirmar}}
+                        {% endif %}
+                    </div>
+            </fieldset>
+            <br>
+            {{form_cadastro_funcionario.botao_submit_cadastrar_funcionario}}
+        </form>
+    {% endif %}
     <h1>Funcionarios cadastrados</h1>
 
     {% for funcionario in funcionario %}
         <p>{{funcionario.nome_funcionario}}</p>
     {% endfor %}
-
-    <button><a href="{{url_for('form_cadastrar')}}">Fazer Cadastro</a></button>
 
 
 {% endblock %}

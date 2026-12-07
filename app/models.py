@@ -1,6 +1,11 @@
-from . import db
+from app import db, login_maneger
+from flask_login import UserMixin
 
-class Funcionario(db.Model):
+@login_maneger.user_loader
+def load_funcionario(id_funcionario):
+    return Funcionario.query.get(int(id_funcionario))
+
+class Funcionario(db.Model, UserMixin):
     id = db.Column(db.Integer, primary_key=True)
     nome_funcionario = db.Column(db.String, nullable=False)
     email = db.Column(db.String, nullable=False)

@@ -58,3 +58,21 @@ Exemplo:
 if funcionario.email == form_login_funcionario.email.data:
     # Validação do usuário
 ```
+
+### 6. Login e Logout
+
+Aprendi a fazer um login funcional, coloquei senha hash é simples de fazer e o logout para o usuario conseguir sair do perfil
+
+```python
+@login_maneger.user_loader
+def load_funcionario(id_funcionario):
+    return Funcionario.query.get(int(id_funcionario))
+```
+```python
+funcionario = Funcionario.query.filter_by(email=form_login_funcionario.email.data).first()
+        if funcionario and bcrypt.check_password_hash(funcionario.senha,form_login_funcionario.senha.data):
+```
+```python
+login_maneger = LoginManager(app)
+login_maneger.login_view = 'login'
+```

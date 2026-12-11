@@ -17,17 +17,17 @@ def home():
         )
         db.session.add(funcionario)
         db.session.commit()
-        flash(f'Confirmado Cadastro feito com sucesso no E-mail {funcionario.email}')
+        flash(f'Confirmado Cadastro feito com sucesso no E-mail {funcionario.email}', 'alert-success')
         return redirect(url_for('home'))
     
     if form_login_funcionario.validate_on_submit() and 'botao_submit_login_funcionario' in request.form:
         funcionario = Funcionario.query.filter_by(email=form_login_funcionario.email.data).first()
         if funcionario and bcrypt.check_password_hash(funcionario.senha,form_login_funcionario.senha.data):
             login_user(funcionario)
-            flash(f'Confirmado Cadastro feito com sucesso no E-mail {form_login_funcionario.email.data}')
+            flash(f'Confirmado Cadastro feito com sucesso no E-mail {form_login_funcionario.email.data}', 'alert-success')
             return redirect(url_for('home'))
         else:
-            flash(f'Erro, E-mail ou senha incorretos.{form_login_funcionario.email.data} e {form_login_funcionario.senha.data}')
+            flash(f'Erro, E-mail ou senha incorretos.', 'alert-danger')
             return redirect(url_for('home'))
 
     funcionario = Funcionario.query.all()
@@ -49,7 +49,7 @@ def form_cadastrar():
             )
         db.session.add(produto)
         db.session.commit()
-        flash('Confirmado Cadastro do Produto')
+        flash('Confirmado Cadastro do Produto', 'alert-success')
         return redirect(url_for('produtos'))
     if form_cadastro_cliente.validate_on_submit() and 'botao_submit_cliente' in request.form:
         cliente = Cliente(
@@ -61,7 +61,7 @@ def form_cadastrar():
         )
         db.session.add(cliente)
         db.session.commit()
-        flash('Confirmado Cadastro do Cliente')
+        flash('Confirmado Cadastro do Cliente', 'alert-success')
         return redirect(url_for('clientes'))
 
     return render_template('form.html', form_cadastro_produto=form_cadastro_produto, form_cadastro_cliente=form_cadastro_cliente)
@@ -87,5 +87,5 @@ def clientes():
 @app.route('/sair')
 def sair():
     logout_user()
-    flash('Saiu do seu perfil com sucesso')
+    flash('Saiu do seu perfil com sucesso', 'alert-success')
     return redirect(url_for('home'))

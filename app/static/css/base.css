@@ -1,0 +1,13 @@
+
+a {
+    text-decoration: none;
+}
+
+
+body {
+    background-color: rgba(36, 142, 163, 0.481);
+}
+
+.btn > a {
+    color: #000000;
+}

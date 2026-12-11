@@ -1,14 +1,15 @@
-{% extends 'form.html' %}
+{% extends 'home.html' %}
 
 {% block produtos %}
 
-    <h1>Produtos Cadastrados</h1>
-
-    {% for produto in produtos %}
-        <p>Produto: {{produto.nome_produto}}</p>
-        <p>Categoria: {{produto.categoria}}</p>
-        <p>Preço: R${{produto.preco}}</p>
-    {% endfor %}
+    <div class="py-4">
+        <h3>Produtos Cadastrados</h3>
+        {% for produto in produtos %}
+            <p>Produto: {{produto.nome_produto}}</p>
+            <p>Categoria: {{produto.categoria}}</p>
+            <p>Preço: R${{produto.preco}}</p>
+        {% endfor %}
+    </div>
 
 {% endblock %}
 

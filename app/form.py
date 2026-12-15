@@ -4,7 +4,6 @@ from wtforms.validators import Email, EqualTo, DataRequired, Length
 
 
 class FormLoginfuncionario(FlaskForm):
-    nome_funcionario = StringField('Nome Completo', validators=[DataRequired()])
     email = StringField('E-mail', validators=[DataRequired(), Email()])
     senha = PasswordField('Senha', validators=[DataRequired(), Length(6,20)])
     botao_submit_login_funcionario = SubmitField('Confirmar Login do Funcionario')

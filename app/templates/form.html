@@ -2,21 +2,40 @@
 
 {% block conteudo %}
 
-<div class="container py-5">
 
-    <h2 class="text-center mb-5">
-        Sistema de Cadastro
-    </h2>
+<div class="container">
 
     <div class="row justify-content-center">
 
-        <!-- CADASTRO DE PRODUTOS -->
-        <div class="col-12 col-md-8 col-lg-5">
-            <div class="gap-2 d-md-block">
-                <button id="mostrar_produtos"><a href="#">Cadastrar Produtos</a></button>
-                <button id="mostrar_clientes"><a href="#">Cadastrar Clientes</a></button>
+        <div class="col-12 col-md-8 col-lg-6">
+
+            <h2 class="text-center mb-4">
+                Sistema de Cadastro
+            </h2>
+
+            <div class="d-flex justify-content-center gap-2 mb-4">
+
+                <button
+                    type="button"
+                    id="mostrar_produtos"
+                    class="btn btn-primary">
+                    Cadastrar Produtos
+                </button>
+
+                <button
+                    type="button"
+                    id="mostrar_clientes"
+                    class="btn btn-success">
+                    Cadastrar Clientes
+                </button>
+
             </div>
-            <div id="form_produto" class="card shadow border-0" style="display: none;">
+
+            <!-- CADASTRO DE PRODUTOS -->
+            <div id="form_produto"
+                 class="card shadow border-0"
+                 style="display: none;">
+
                 <div class="card-body p-4">
 
                     <h4 class="text-center mb-4">
@@ -94,10 +113,15 @@
                         {{ form_cadastro_produto.botao_submit_produto(class='btn btn-primary w-100') }}
 
                     </form>
+
                 </div>
             </div>
-        <!-- CADASTRO DE CLIENTES -->
-            <div id="form_cliente" class="card shadow border-0" style="display: none;">
+
+            <!-- CADASTRO DE CLIENTES -->
+            <div id="form_cliente"
+                 class="card shadow border-0"
+                 style="display: none;">
+
                 <div class="card-body p-4">
 
                     <h4 class="text-center mb-4">
@@ -191,11 +215,14 @@
                         {{ form_cadastro_cliente.botao_submit_cliente(class='btn btn-success w-100') }}
 
                     </form>
+
                 </div>
             </div>
 
+        </div>
     </div>
 </div>
+
 
 {% endblock %}
 

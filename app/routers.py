@@ -1,63 +1,79 @@
 from flask import render_template, url_for, redirect, flash, request
-from app.form import FormCadastroProduto, FormCadastroCliente, FormCadastroFuncionario, FormLoginfuncionario
-from app.models import Produto, Cliente, Funcionario
+from app.form import ProdutoForm, ClienteForm, UsuarioForm, FormLoginUsuario
+from app.models import Produto, Cliente, Usuario
 from flask_login import login_required, login_user, logout_user, current_user
 from app import app, db, bcrypt
 
 @app.route('/', methods=['GET', 'POST'])
 def home():
-    form_cadastro_funcionario = FormCadastroFuncionario()
-    form_login_funcionario = FormLoginfuncionario()
-    if form_cadastro_funcionario.validate_on_submit() and 'botao_submit_cadastrar_funcionario' in request.form:
-        senha_hash = bcrypt.generate_password_hash(form_cadastro_funcionario.senha.data)
-        funcionario = Funcionario(
-            nome_funcionario=form_cadastro_funcionario.nome_funcionario.data,
-            email=form_cadastro_funcionario.email.data,
-            senha=senha_hash
+    form_cadastro_usuario = UsuarioForm()
+    form_login_usuario = FormLoginUsuario()
+
+    # CADASTRO DE USUÁRIO
+    if (form_cadastro_usuario.validate_on_submit() and 'botao_submit_cadastrar_usuario' in request.form):
+        senha_hash = bcrypt.generate_password_hash(
+            form_cadastro_usuario.senha.data
+        ).decode('utf-8')
+
+        usuario = Usuario(
+            nome=form_cadastro_usuario.nome.data,
+            email=form_cadastro_usuario.email.data,
+            senha=senha_hash,
+            tipo=form_cadastro_usuario.tipo.data
         )
-        db.session.add(funcionario)
+
+        db.session.add(usuario)
         db.session.commit()
-        flash(f'Confirmado Cadastro feito com sucesso no E-mail {funcionario.email}', 'alert-success')
+
+        flash(f'Cadastro realizado com sucesso! E-mail: {usuario.email}','alert-success')
+
         return redirect(url_for('home'))
-    
-    if form_login_funcionario.validate_on_submit() and 'botao_submit_login_funcionario' in request.form:
-        funcionario = Funcionario.query.filter_by(email=form_login_funcionario.email.data).first()
-        if funcionario and bcrypt.check_password_hash(funcionario.senha,form_login_funcionario.senha.data):
-            login_user(funcionario)
-            flash(f'Confirmado Cadastro feito com sucesso no E-mail {form_login_funcionario.email.data}', 'alert-success')
-            return redirect(url_for('home'))
-        else:
-            flash(f'Erro, E-mail ou senha incorretos.', 'alert-danger')
+
+    # LOGIN DE USUÁRIO
+    if (form_login_usuario.validate_on_submit() and 'botao_submit_login_usuario' in request.form):
+        usuario = Usuario.query.filter_by(
+            email=form_login_usuario.email.data
+        ).first()
+
+        if usuario and bcrypt.check_password_hash(usuario.senha,form_login_usuario.senha.data):
+            login_user(usuario)
+
+            flash('Login realizado com sucesso!', 'alert-success')
             return redirect(url_for('home'))
 
-    funcionario = Funcionario.query.all()
-    return render_template('home.html', form_cadastro_funcionario=form_cadastro_funcionario, form_login_funcionario=form_login_funcionario, funcionario=funcionario, current_user=current_user)
+        flash('Erro: e-mail ou senha incorretos.', 'alert-danger')
+        return redirect(url_for('home'))
+
+    usuarios = Usuario.query.all()
+
+    return render_template(
+        'home.html', form_cadastro_usuario=form_cadastro_usuario, form_login_usuario=form_login_usuario,usuarios=usuarios, current_user=current_user)
 
 
 @app.route('/cadastrar', methods=['GET', 'POST'])
 @login_required
 def form_cadastrar():
-    form_cadastro_produto = FormCadastroProduto()
-    form_cadastro_cliente = FormCadastroCliente()
+    form_cadastro_produto = ProdutoForm()
+    form_cadastro_cliente = ClienteForm()
 
-    if form_cadastro_produto.validate_on_submit() and 'botao_submit_produto' in request.form:
+    if form_cadastro_produto.validate_on_submit() and 'btn_submit_produto' in request.form:
         produto = Produto(
-            nome_produto=form_cadastro_produto.nome_produto.data,
-            categoria=form_cadastro_produto.categoria.data,
-            preco=form_cadastro_produto.preco.data,
-            qtd_produto=form_cadastro_produto.qtd_produto.data
+            nome=form_cadastro_produto.nome.data,
+            descricao=form_cadastro_produto.descricao.data,
+            preco_compra=form_cadastro_produto.preco_compra.data,
+            preco_venda=form_cadastro_produto.preco_venda.data,
+            codigo=form_cadastro_produto.codigo.data,
             )
         db.session.add(produto)
         db.session.commit()
         flash('Confirmado Cadastro do Produto', 'alert-success')
         return redirect(url_for('produtos'))
-    if form_cadastro_cliente.validate_on_submit() and 'botao_submit_cliente' in request.form:
+    if form_cadastro_cliente.validate_on_submit() and 'btn_submit_cliente' in request.form:
         cliente = Cliente(
-            nome_cliente=form_cadastro_cliente.nome_cliente.data,
+            nome_cliente=form_cadastro_cliente.nome.data,
             email=form_cadastro_cliente.email.data,
-            cidade=form_cadastro_cliente.cidade.data,
-            estado=form_cadastro_cliente.estado.data,
-            cpf=form_cadastro_cliente.cpf.data
+            cpf_cnpj=form_cadastro_cliente.cpf_cnpj.data,
+            telefone=form_cadastro_cliente.telefone.data,
         )
         db.session.add(cliente)
         db.session.commit()
@@ -70,8 +86,8 @@ def form_cadastrar():
 @app.route('/cadastrados/produtos', methods=['GET', 'POST'])
 @login_required
 def produtos():
-    form_cadastro_produto = FormCadastroProduto()
-    form_cadastro_cliente = FormCadastroCliente()
+    form_cadastro_produto = ProdutoForm()
+    form_cadastro_cliente = ClienteForm()
     produtos = Produto.query.all()
     return render_template('produtos.html', produtos=produtos, form_cadastro_produto=form_cadastro_produto, form_cadastro_cliente=form_cadastro_cliente)
 
@@ -79,8 +95,8 @@ def produtos():
 @app.route('/cadastrados/clientes', methods=['GET', 'POST'])
 @login_required
 def clientes():
-    form_cadastro_cliente = FormCadastroCliente()
-    form_cadastro_produto = FormCadastroProduto()
+    form_cadastro_cliente = ClienteForm()
+    form_cadastro_produto = ProdutoForm()
     clientes = Cliente.query.all()
     return render_template('clientes.html', clientes=clientes, form_cadastro_cliente=form_cadastro_cliente, form_cadastro_produto=form_cadastro_produto)
 

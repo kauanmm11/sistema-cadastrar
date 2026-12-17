@@ -2,7 +2,7 @@
 
 {% block conteudo %}
     {% if current_user.is_authenticated: %}
-        <h1>Bem vindo {{ current_user.nome_funcionario }}</h1>
+        <h1 class="mb-4">Bem vindo {{ current_user.nome }}</h1>
         <div class="gap-2 d-md-block">
             <button class='btn btn-primary'><a href="{{url_for('produtos')}}">Ver Produtos Cadastrados</a></button>
             <button class='btn btn-primary'><a href="{{url_for('clientes')}}">Ver Clientes Cadastrados</a></button>
@@ -12,118 +12,162 @@
 
     {% else: %}
     
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-12 col-md-8 col-lg-5">
-                    <div id="form_login" class="card shadow border-0">
-                        <div class="card-body p-md-5">
-                            <h4 class="mb-4">
-                                Login Funcionário
-                            </h4>
-                            <form action="{{ url_for('home') }}" method="POST" class="mb-2">
-                                {{ form_login_funcionario.csrf_token }}
-                                <div class="mb-3">
-                                    {{ form_login_funcionario.email.label(class='form-label') }}
-                                    {% if form_login_funcionario.email.errors %}
-                                        {{ form_login_funcionario.email(class='form-control is-invalid') }}
-                                        {% for erro in form_login_funcionario.email.errors %}
-                                            <div class="invalid-feedback d-block">
-                                                {{ erro }}
-                                            </div>
-                                        {% endfor %}
-                                    {% else %}
-                                        {{ form_login_funcionario.email(class='form-control') }}
-                                    {% endif %}
-                                </div>
-                                <div class="mb-4">
-                                    {{ form_login_funcionario.senha.label(class='form-label') }}
-                                    {% if form_login_funcionario.senha.errors %}
-                                        {{ form_login_funcionario.senha(class='form-control is-invalid') }}
-                                        {% for erro in form_login_funcionario.senha.errors %}
-                                            <div class="invalid-feedback d-block">
-                                                {{ erro }}
-                                            </div>
-                                        {% endfor %}
-                                    {% else %}
-                                        {{ form_login_funcionario.senha(class='form-control') }}
-                                    {% endif %}
-                                </div>
-                                {{ form_login_funcionario.botao_submit_login_funcionario(class='btn btn-primary w-100') }}
-                            </form>
-                            <p>Não tem uma conta?
-                                <a href="#" id="mostrar_cadastro">Cadastre-se</a>
-                            </p>
-                        </div>
-                    </div>
-            
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-5">
 
-                <!-- CADASTRO -->
-            <div id="form_cadastro" style="display: none;" class="card shadow border-0">
+            <!-- LOGIN -->
+            <div id="form_login" class="card shadow border-0">
                 <div class="card-body p-md-5">
-                    <h4 class="mb-4">
-                        Cadastrar Funcionário
-                    </h4>
+
+                    <h4 class="mb-4">Login de Usuário</h4>
+
                     <form action="{{ url_for('home') }}" method="POST" class="mb-2">
-                        {{ form_cadastro_funcionario.csrf_token }}
+                        {{ form_login_usuario.csrf_token }}
+
                         <div class="mb-3">
-                            {{ form_cadastro_funcionario.nome_funcionario.label(class='form-label') }}
-                            {% if form_cadastro_funcionario.nome_funcionario.errors %}
-                                {{ form_cadastro_funcionario.nome_funcionario(class='form-control is-invalid') }}
-                                {% for erro in form_cadastro_funcionario.nome_funcionario.errors %}
+                            {{ form_login_usuario.email.label(class='form-label') }}
+
+                            {% if form_login_usuario.email.errors %}
+                                {{ form_login_usuario.email(class='form-control is-invalid') }}
+
+                                {% for erro in form_login_usuario.email.errors %}
                                     <div class="invalid-feedback d-block">
                                         {{ erro }}
                                     </div>
                                 {% endfor %}
                             {% else %}
-                                {{ form_cadastro_funcionario.nome_funcionario(class='form-control') }}
+                                {{ form_login_usuario.email(class='form-control') }}
                             {% endif %}
                         </div>
-                        <div class="mb-3">
-                            {{ form_cadastro_funcionario.email.label(class='form-label') }}
-                            {% if form_cadastro_funcionario.email.errors %}
-                                {{ form_cadastro_funcionario.email(class='form-control is-invalid') }}
-                                {% for erro in form_cadastro_funcionario.email.errors %}
-                                    <div class="invalid-feedback d-block">
-                                        {{ erro }}
-                                    </div>
-                                {% endfor %}
-                            {% else %}
-                                {{ form_cadastro_funcionario.email(class='form-control') }}
-                            {% endif %}
-                        </div>
-                        <div class="mb-3">
-                            {{ form_cadastro_funcionario.senha.label(class='form-label') }}
-                            {% if form_cadastro_funcionario.senha.errors %}
-                                {{ form_cadastro_funcionario.senha(class='form-control is-invalid') }}
-                                {% for erro in form_cadastro_funcionario.senha.errors %}
-                                    <div class="invalid-feedback d-block">
-                                        {{ erro }}
-                                    </div>
-                                {% endfor %}
-                            {% else %}
-                                {{ form_cadastro_funcionario.senha(class='form-control') }}
-                            {% endif %}
-                        </div>
+
                         <div class="mb-4">
-                            {{ form_cadastro_funcionario.confirmar.label(class='form-label') }}
-                            {% if form_cadastro_funcionario.confirmar.errors %}
-                                {{ form_cadastro_funcionario.confirmar(class='form-control is-invalid') }}
-                                {% for erro in form_cadastro_funcionario.confirmar.errors %}
+                            {{ form_login_usuario.senha.label(class='form-label') }}
+
+                            {% if form_login_usuario.senha.errors %}
+                                {{ form_login_usuario.senha(class='form-control is-invalid') }}
+
+                                {% for erro in form_login_usuario.senha.errors %}
                                     <div class="invalid-feedback d-block">
                                         {{ erro }}
                                     </div>
                                 {% endfor %}
                             {% else %}
-                                {{ form_cadastro_funcionario.confirmar(class='form-control') }}
+                                {{ form_login_usuario.senha(class='form-control') }}
                             {% endif %}
                         </div>
-                        {{ form_cadastro_funcionario.botao_submit_cadastrar_funcionario(class='btn btn-success w-100') }}
+
+                        {{ form_login_usuario.botao_submit_login_usuario(class='btn btn-primary w-100') }}
                     </form>
-                    <p>Já tem uma conta?
-                        <a href="#" id="mostrar_login">Faça login</a>
+
+                    <p>
+                        Não tem uma conta?
+                        <a href="#" id="mostrar_cadastro">Cadastre-se</a>
                     </p>
+
                 </div>
             </div>
+
+            <!-- CADASTRO -->
+            <div id="form_cadastro" style="display: none;" class="card shadow border-0">
+                <div class="card-body p-md-5">
+
+                    <h4 class="mb-4">Cadastrar Usuário</h4>
+
+                    <form action="{{ url_for('home') }}" method="POST" class="mb-2">
+                        {{ form_cadastro_usuario.csrf_token }}
+
+                        <div class="mb-3">
+                            {{ form_cadastro_usuario.nome.label(class='form-label') }}
+
+                            {% if form_cadastro_usuario.nome.errors %}
+                                {{ form_cadastro_usuario.nome(class='form-control is-invalid') }}
+
+                                {% for erro in form_cadastro_usuario.nome.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ erro }}
+                                    </div>
+                                {% endfor %}
+                            {% else %}
+                                {{ form_cadastro_usuario.nome(class='form-control') }}
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form_cadastro_usuario.email.label(class='form-label') }}
+
+                            {% if form_cadastro_usuario.email.errors %}
+                                {{ form_cadastro_usuario.email(class='form-control is-invalid') }}
+
+                                {% for erro in form_cadastro_usuario.email.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ erro }}
+                                    </div>
+                                {% endfor %}
+                            {% else %}
+                                {{ form_cadastro_usuario.email(class='form-control') }}
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form_cadastro_usuario.senha.label(class='form-label') }}
+
+                            {% if form_cadastro_usuario.senha.errors %}
+                                {{ form_cadastro_usuario.senha(class='form-control is-invalid') }}
+
+                                {% for erro in form_cadastro_usuario.senha.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ erro }}
+                                    </div>
+                                {% endfor %}
+                            {% else %}
+                                {{ form_cadastro_usuario.senha(class='form-control') }}
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form_cadastro_usuario.confirmar.label(class='form-label') }}
+
+                            {% if form_cadastro_usuario.confirmar.errors %}
+                                {{ form_cadastro_usuario.confirmar(class='form-control is-invalid') }}
+
+                                {% for erro in form_cadastro_usuario.confirmar.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ erro }}
+                                    </div>
+                                {% endfor %}
+                            {% else %}
+                                {{ form_cadastro_usuario.confirmar(class='form-control') }}
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-4">
+                            {{ form_cadastro_usuario.tipo.label(class='form-label') }}
+
+                            {% if form_cadastro_usuario.tipo.errors %}
+                                {{ form_cadastro_usuario.tipo(class='form-control is-invalid') }}
+
+                                {% for erro in form_cadastro_usuario.tipo.errors %}
+                                    <div class="invalid-feedback d-block">
+                                        {{ erro }}
+                                    </div>
+                                {% endfor %}
+                            {% else %}
+                                {{ form_cadastro_usuario.tipo(class='form-control') }}
+                            {% endif %}
+                        </div>
+
+                        {{ form_cadastro_usuario.botao_submit_cadastrar_usuario(class='btn btn-success w-100') }}
+                    </form>
+
+                    <p>
+                        Já tem uma conta?
+                        <a href="#" id="mostrar_login">Faça login</a>
+                    </p>
+
+                </div>
+            </div>
+
         </div>
     </div>
 </div>

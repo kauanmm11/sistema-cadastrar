@@ -41,7 +41,7 @@ class EmpresaForm(FlaskForm):
 class FormLoginUsuario(FlaskForm):
     email = StringField('E-mail', validators=[DataRequired(), Email()])
     senha = PasswordField('Senha', validators=[DataRequired(), Length(min=8, max=20)])
-    botao_submit_login_usuario = SubmitField('Confirmar Login do Usuario')
+    botao_submit_login_usuario = SubmitField('Confirmar Login')
 
 class UsuarioForm(FlaskForm):
 
@@ -65,14 +65,14 @@ class UsuarioForm(FlaskForm):
     tipo = SelectField(
         "Tipo de Usuário",
         choices=[
-            ("administrador", "Administrador"),
+            ("admin", "Administrador"),
             ("gerente", "Gerente"),
             ("funcionario", "Funcionário")
         ],
         validators=[DataRequired()]
     )
     
-    botao_submit_cadastrar_usuario = SubmitField('Cadastrar Usuario')
+    botao_submit_cadastrar_usuario = SubmitField('Confirmar Cadastro')
 
 
 class FornecedorForm(FlaskForm):

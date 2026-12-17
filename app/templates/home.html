@@ -1,178 +1,204 @@
+
 {% extends 'base.html' %}
 
 {% block conteudo %}
-    {% if current_user.is_authenticated: %}
+
+    {% if current_user.is_authenticated %}
+
+        <!-- PAINEL -->
+
         <h1 class="mb-4">Bem vindo {{ current_user.nome }}</h1>
+
         <div class="gap-2 d-md-block">
-            <button class='btn btn-primary'><a href="{{url_for('produtos')}}">Ver Produtos Cadastrados</a></button>
-            <button class='btn btn-primary'><a href="{{url_for('clientes')}}">Ver Clientes Cadastrados</a></button>
+            <a class="btn btn-primary" href="{{ url_for('produtos') }}">
+                Ver Produtos Cadastrados
+            </a>
+
+            <a class="btn btn-primary" href="{{ url_for('clientes') }}">
+                Ver Clientes Cadastrados
+            </a>
         </div>
+
         {% block produtos %}{% endblock %}
         {% block clientes %}{% endblock %}
 
-    {% else: %}
-    
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-12 col-md-8 col-lg-5">
 
-            <!-- LOGIN -->
-            <div id="form_login" class="card shadow border-0">
-                <div class="card-body p-md-5">
+    {% elif etapa == 'admin' %}
 
-                    <h4 class="mb-4">Login de Usuário</h4>
+        <!-- CADASTRO DO ADMINISTRADOR -->
 
-                    <form action="{{ url_for('home') }}" method="POST" class="mb-2">
-                        {{ form_login_usuario.csrf_token }}
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-8 col-lg-5">
 
-                        <div class="mb-3">
-                            {{ form_login_usuario.email.label(class='form-label') }}
+                    <div class="card shadow border-0">
+                        <div class="card-body p-md-5">
 
-                            {% if form_login_usuario.email.errors %}
-                                {{ form_login_usuario.email(class='form-control is-invalid') }}
+                            <h4 class="mb-4">Cadastrar Administrador</h4>
 
-                                {% for erro in form_login_usuario.email.errors %}
-                                    <div class="invalid-feedback d-block">
-                                        {{ erro }}
-                                    </div>
-                                {% endfor %}
-                            {% else %}
-                                {{ form_login_usuario.email(class='form-control') }}
-                            {% endif %}
+                            <form action="{{ url_for('home') }}" method="POST">
+
+                                {{ form_cadastro_usuario.csrf_token }}
+
+                                <div class="mb-3">
+                                    {{ form_cadastro_usuario.nome.label(class='form-label') }}
+                                    {{ form_cadastro_usuario.nome(class='form-control') }}
+
+                                    {% for erro in form_cadastro_usuario.nome.errors %}
+                                        <div class="invalid-feedback d-block">{{ erro }}</div>
+                                    {% endfor %}
+                                </div>
+
+                                <div class="mb-3">
+                                    {{ form_cadastro_usuario.email.label(class='form-label') }}
+                                    {{ form_cadastro_usuario.email(class='form-control') }}
+
+                                    {% for erro in form_cadastro_usuario.email.errors %}
+                                        <div class="invalid-feedback d-block">{{ erro }}</div>
+                                    {% endfor %}
+                                </div>
+
+                                <div class="mb-3">
+                                    {{ form_cadastro_usuario.senha.label(class='form-label') }}
+                                    {{ form_cadastro_usuario.senha(class='form-control') }}
+
+                                    {% for erro in form_cadastro_usuario.senha.errors %}
+                                        <div class="invalid-feedback d-block">{{ erro }}</div>
+                                    {% endfor %}
+                                </div>
+
+                                <div class="mb-4">
+                                    {{ form_cadastro_usuario.confirmar.label(class='form-label') }}
+                                    {{ form_cadastro_usuario.confirmar(class='form-control') }}
+
+                                    {% for erro in form_cadastro_usuario.confirmar.errors %}
+                                        <div class="invalid-feedback d-block">{{ erro }}</div>
+                                    {% endfor %}
+                                </div>
+
+                                {{ form_cadastro_usuario.botao_submit_cadastrar_usuario(class='btn btn-success w-100') }}
+
+                            </form>
+
                         </div>
-
-                        <div class="mb-4">
-                            {{ form_login_usuario.senha.label(class='form-label') }}
-
-                            {% if form_login_usuario.senha.errors %}
-                                {{ form_login_usuario.senha(class='form-control is-invalid') }}
-
-                                {% for erro in form_login_usuario.senha.errors %}
-                                    <div class="invalid-feedback d-block">
-                                        {{ erro }}
-                                    </div>
-                                {% endfor %}
-                            {% else %}
-                                {{ form_login_usuario.senha(class='form-control') }}
-                            {% endif %}
-                        </div>
-
-                        {{ form_login_usuario.botao_submit_login_usuario(class='btn btn-primary w-100') }}
-                    </form>
-
-                    <p>
-                        Não tem uma conta?
-                        <a href="#" id="mostrar_cadastro">Cadastre-se</a>
-                    </p>
+                    </div>
 
                 </div>
             </div>
-
-            <!-- CADASTRO -->
-            <div id="form_cadastro" style="display: none;" class="card shadow border-0">
-                <div class="card-body p-md-5">
-
-                    <h4 class="mb-4">Cadastrar Usuário</h4>
-
-                    <form action="{{ url_for('home') }}" method="POST" class="mb-2">
-                        {{ form_cadastro_usuario.csrf_token }}
-
-                        <div class="mb-3">
-                            {{ form_cadastro_usuario.nome.label(class='form-label') }}
-
-                            {% if form_cadastro_usuario.nome.errors %}
-                                {{ form_cadastro_usuario.nome(class='form-control is-invalid') }}
-
-                                {% for erro in form_cadastro_usuario.nome.errors %}
-                                    <div class="invalid-feedback d-block">
-                                        {{ erro }}
-                                    </div>
-                                {% endfor %}
-                            {% else %}
-                                {{ form_cadastro_usuario.nome(class='form-control') }}
-                            {% endif %}
-                        </div>
-
-                        <div class="mb-3">
-                            {{ form_cadastro_usuario.email.label(class='form-label') }}
-
-                            {% if form_cadastro_usuario.email.errors %}
-                                {{ form_cadastro_usuario.email(class='form-control is-invalid') }}
-
-                                {% for erro in form_cadastro_usuario.email.errors %}
-                                    <div class="invalid-feedback d-block">
-                                        {{ erro }}
-                                    </div>
-                                {% endfor %}
-                            {% else %}
-                                {{ form_cadastro_usuario.email(class='form-control') }}
-                            {% endif %}
-                        </div>
-
-                        <div class="mb-3">
-                            {{ form_cadastro_usuario.senha.label(class='form-label') }}
-
-                            {% if form_cadastro_usuario.senha.errors %}
-                                {{ form_cadastro_usuario.senha(class='form-control is-invalid') }}
-
-                                {% for erro in form_cadastro_usuario.senha.errors %}
-                                    <div class="invalid-feedback d-block">
-                                        {{ erro }}
-                                    </div>
-                                {% endfor %}
-                            {% else %}
-                                {{ form_cadastro_usuario.senha(class='form-control') }}
-                            {% endif %}
-                        </div>
-
-                        <div class="mb-3">
-                            {{ form_cadastro_usuario.confirmar.label(class='form-label') }}
-
-                            {% if form_cadastro_usuario.confirmar.errors %}
-                                {{ form_cadastro_usuario.confirmar(class='form-control is-invalid') }}
-
-                                {% for erro in form_cadastro_usuario.confirmar.errors %}
-                                    <div class="invalid-feedback d-block">
-                                        {{ erro }}
-                                    </div>
-                                {% endfor %}
-                            {% else %}
-                                {{ form_cadastro_usuario.confirmar(class='form-control') }}
-                            {% endif %}
-                        </div>
-
-                        <div class="mb-4">
-                            {{ form_cadastro_usuario.tipo.label(class='form-label') }}
-
-                            {% if form_cadastro_usuario.tipo.errors %}
-                                {{ form_cadastro_usuario.tipo(class='form-control is-invalid') }}
-
-                                {% for erro in form_cadastro_usuario.tipo.errors %}
-                                    <div class="invalid-feedback d-block">
-                                        {{ erro }}
-                                    </div>
-                                {% endfor %}
-                            {% else %}
-                                {{ form_cadastro_usuario.tipo(class='form-control') }}
-                            {% endif %}
-                        </div>
-
-                        {{ form_cadastro_usuario.botao_submit_cadastrar_usuario(class='btn btn-success w-100') }}
-                    </form>
-
-                    <p>
-                        Já tem uma conta?
-                        <a href="#" id="mostrar_login">Faça login</a>
-                    </p>
-
-                </div>
-            </div>
-
         </div>
-    </div>
-</div>
+
+
+    {% elif etapa == 'login' %}
+
+        <!-- LOGIN -->
+
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-8 col-lg-5">
+
+                    <div class="card shadow border-0">
+                        <div class="card-body p-md-5">
+
+                            <h4 class="mb-4">Login de Usuário</h4>
+
+                            <form action="{{ url_for('home') }}" method="POST">
+
+                                {{ form_login_usuario.csrf_token }}
+
+                                <div class="mb-3">
+                                    {{ form_login_usuario.email.label(class='form-label') }}
+                                    {{ form_login_usuario.email(class='form-control') }}
+
+                                    {% for erro in form_login_usuario.email.errors %}
+                                        <div class="invalid-feedback d-block">{{ erro }}</div>
+                                    {% endfor %}
+                                </div>
+
+                                <div class="mb-4">
+                                    {{ form_login_usuario.senha.label(class='form-label') }}
+                                    {{ form_login_usuario.senha(class='form-control') }}
+
+                                    {% for erro in form_login_usuario.senha.errors %}
+                                        <div class="invalid-feedback d-block">{{ erro }}</div>
+                                    {% endfor %}
+                                </div>
+
+                                {{ form_login_usuario.botao_submit_login_usuario(class='btn btn-primary w-100') }}
+
+                            </form>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+    {% else %}
+
+        <!-- CADASTRO DA EMPRESA -->
+
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-8 col-lg-5">
+
+                    <div class="card shadow border-0">
+                        <div class="card-body p-md-5">
+
+                            <h4 class="mb-4">Cadastrar Empresa</h4>
+
+                            <form action="{{ url_for('home') }}" method="POST">
+
+                                {{ form_cadastro_empresa.csrf_token }}
+
+                                <div class="mb-3">
+                                    {{ form_cadastro_empresa.nome.label(class='form-label') }}
+                                    {{ form_cadastro_empresa.nome(class='form-control', placeholder='Nome da empresa') }}
+
+                                    {% for erro in form_cadastro_empresa.nome.errors %}
+                                        <div class="invalid-feedback d-block">{{ erro }}</div>
+                                    {% endfor %}
+                                </div>
+
+                                <div class="mb-3">
+                                    {{ form_cadastro_empresa.cnpj.label(class='form-label') }}
+                                    {{ form_cadastro_empresa.cnpj(class='form-control', placeholder='00.000.000/0000-00') }}
+
+                                    {% for erro in form_cadastro_empresa.cnpj.errors %}
+                                        <div class="invalid-feedback d-block">{{ erro }}</div>
+                                    {% endfor %}
+                                </div>
+
+                                <div class="mb-3">
+                                    {{ form_cadastro_empresa.email.label(class='form-label') }}
+                                    {{ form_cadastro_empresa.email(class='form-control', placeholder='empresa@email.com') }}
+
+                                    {% for erro in form_cadastro_empresa.email.errors %}
+                                        <div class="invalid-feedback d-block">{{ erro }}</div>
+                                    {% endfor %}
+                                </div>
+
+                                <div class="mb-4">
+                                    {{ form_cadastro_empresa.telefone.label(class='form-label') }}
+                                    {{ form_cadastro_empresa.telefone(class='form-control', placeholder='(00) 00000-0000') }}
+
+                                    {% for erro in form_cadastro_empresa.telefone.errors %}
+                                        <div class="invalid-feedback d-block">{{ erro }}</div>
+                                    {% endfor %}
+                                </div>
+
+                                {{ form_cadastro_empresa.btn_submit_empresa(class='btn btn-success w-100') }}
+
+                            </form>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
 
     {% endif %}
-
 
 {% endblock %}

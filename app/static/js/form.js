@@ -1,27 +1,21 @@
 
 // LOGIN E CADASTRO
-const cadastro = document.getElementById('form_cadastro');
+
 const login = document.getElementById('form_login');
+const empresa = document.getElementById('form_empresa');
 
-const btncadastro = document.getElementById('mostrar_cadastro');
-const btnlogin = document.getElementById('mostrar_login');
+document.getElementById('mostrar_cadastro_empresa')?.addEventListener('click', function(e) {
+    e.preventDefault();
+    login.style.display = 'none';
+    empresa.style.display = 'block';
+});
 
-if (btncadastro && btnlogin && cadastro && login) {
+document.getElementById('mostrar_login')?.addEventListener('click', function(e) {
+    e.preventDefault();
+    empresa.style.display = 'none';
+    login.style.display = 'block';
+});
 
-    btncadastro.addEventListener('click', function(event) {
-        event.preventDefault();
-
-        login.style.display = 'none';
-        cadastro.style.display = 'block';
-    });
-
-    btnlogin.addEventListener('click', function(event) {
-        event.preventDefault();
-
-        cadastro.style.display = 'none';
-        login.style.display = 'block';
-    });
-}
 
 
 // PRODUTOS E CLIENTES
